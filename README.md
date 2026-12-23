@@ -62,6 +62,8 @@ Her yanda boşluk 0,13 mm, ağızlar pahlı.
 
 ## Montaj sırası
 
+Yapıştırılacaklar: teker takımları, üst gövde, kule, sensör direği ve anten pimleri. Kule D pimle oturduğu için dönmez, yapıştırılmazsa düşebilir. Stand yapıştırılmaz, araç yuvalara yalnız oturur.
+
 1. Teker takımlarını alt tekneye yandan takın. D pim arkada kalır.
 2. Üst gövdeyi alt teknenin pimlerine oturtun.
 3. Kuleyi öne, sensör direğini arka sola takın.
