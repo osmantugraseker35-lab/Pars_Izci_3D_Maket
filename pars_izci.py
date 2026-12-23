@@ -88,13 +88,15 @@ for x in (20.0, 47.0, 72.0):                                       # alt tekne s
 # ------------------------------------------------------------ UST GOVDE
 PLAN = [[0, -HW], [100, -HW], [L, -16.0], [L, 16.0], [100, HW], [0, HW]]
 plan = xy(PLAN, -5, 90)
-govde = xz([[0, ZU], [116.0, ZU], [L, ZU + 2], [L, 28.0], [109, 29.0], [104, ROOF], [0, ROOF]], -HW, HW) ^ plan
+CAM_X, CAM_Z, CAM_UST = 109.8, 27.2, 108.2         # on cam yuzeyinin alt ve ust kenari
+govde = xz([[0, ZU], [116.0, ZU], [L, ZU + 2], [L, 26.6], [CAM_X, CAM_Z], [CAM_UST, ROOF], [0, ROOF]], -HW, HW) ^ plan
 
 
 def yuzey_on(c, d0, d1):
     """Egik on cam yuzeyi: u = y, v = yuzey boyunca yukari, d = disa dogru."""
-    n = float(np.hypot(5.0, 5.5))
-    return c.extrude(d1 - d0).translate([0, 0, d0]).transform([[0, -5.0 / n, 5.5 / n, 109.0], [1, 0, 0, 0], [0, 5.5 / n, 5.0 / n, 29.0]])
+    dx, dz = CAM_UST - CAM_X, ROOF - CAM_Z
+    n = float(np.hypot(dx, dz))
+    return c.extrude(d1 - d0).translate([0, 0, d0]).transform([[0, dx / n, dz / n, CAM_X], [1, 0, 0, 0], [0, dz / n, -dx / n, CAM_Z]])
 
 
 cam, koyu, kirmizi, krem = [], [], [], []
@@ -102,25 +104,25 @@ ek, oyuk, sonra = [], [], []          # sonra: oyuklar acildiktan sonra eklenen 
 
 # on camlar ve tel kafesler
 for y0, y1 in ((-15.0, -0.7), (0.7, 15.0)):
-    pencere = rect(y0, 1.0, y1, 6.6)
+    pencere = rect(y0, 0.8, y1, 6.7)
     cer = pencere.offset(0.7, JT) - pencere
     ek.append(yuzey_on(cer, -0.1, 0.5))
     oyuk.append(yuzey_on(pencere, -0.6, 1.0))
     cam.append(yuzey_on(pencere, -1.0, -0.6))
     tel = CrossSection()
     for u in np.arange(y0 + 1.2, y1 - 0.6, 1.4):
-        tel += rect(u, 0.8, u + 0.45, 6.8)
-    for v in (2.4, 3.9, 5.2):
+        tel += rect(u, 0.6, u + 0.45, 6.9)
+    for v in (2.0, 3.5, 5.0):
         tel += rect(y0 - 0.2, v, y1 + 0.2, v + 0.45)
     sonra.append(yuzey_on(tel, -0.65, -0.1))
 # yan camlar ve kafesleri
 for s in (1, -1):
-    oyuk.append(box(88.0, 99.0, s * (HW - 0.6), s * (HW + 1), 27.0, 32.6))
-    cam.append(box(88.0, 99.0, s * (HW - 1.0), s * (HW - 0.6), 27.0, 32.6))
-    for x in np.arange(89.2, 98.5, 1.4):
-        sonra.append(box(x, x + 0.45, s * (HW - 0.65), s * (HW - 0.1), 26.8, 32.8))
-    for z in (28.5, 30.0, 31.3):
-        sonra.append(box(87.8, 99.2, s * (HW - 0.65), s * (HW - 0.1), z, z + 0.45))
+    oyuk.append(box(91.0, 99.0, s * (HW - 0.6), s * (HW + 1), 27.5, 33.0))
+    cam.append(box(91.0, 99.0, s * (HW - 1.0), s * (HW - 0.6), 27.5, 33.0))
+    for x in np.arange(92.2, 98.5, 1.4):
+        sonra.append(box(x, x + 0.45, s * (HW - 0.65), s * (HW - 0.1), 27.3, 33.2))
+    for z in (28.9, 30.4, 31.7):
+        sonra.append(box(90.8, 99.2, s * (HW - 0.65), s * (HW - 0.1), z, z + 0.45))
 
 
 def yan(x0, x1, z0, z1, s, h=0.5, y=HW):
@@ -150,14 +152,14 @@ for s in (1, -1):
 
 # on yuz: far kutulari, lambalar, vinc, plaka, ceki mapalari
 for s in (1, -1):
-    kut = on(*sorted((s * 8.6, s * 15.4)), 21.4, 27.0, 1.0)
+    kut = on(*sorted((s * 8.6, s * 15.4)), 21.4, 26.3, 1.0)
     ek.append(kut)
     koyu.append(kut)
-    koyu.append(box(108.5, L + 2.5, s * 13.0, s * 22.0, 21.4, 27.1))     # siyah blok yana doner
-    for z in (22.9, 25.5):
-        oyuk.append(cylx(L + 0.5, L + 2, s * 10.4, z, 1.0))
-        krem.append(cylx(L + 0.2, L + 0.5, s * 10.4, z, 1.0))
-    for z in (22.5, 23.7, 24.9):
+    koyu.append(box(108.5, L + 2.5, s * 13.0, s * 22.0, 21.4, 26.4))     # siyah blok yana doner
+    for z in (22.8, 25.0):
+        oyuk.append(cylx(L + 0.5, L + 2, s * 10.4, z, 0.8))
+        krem.append(cylx(L + 0.2, L + 0.5, s * 10.4, z, 0.8))
+    for z in (22.4, 23.5, 24.6):
         oyuk.append(box(L + 0.6, L + 2, *sorted((s * 12.0, s * 14.8)), z, z + 0.5))
     ek.append(on(*sorted((s * 6.0, s * 7.6)), 21.0, 23.8, 1.4) - cylx(L - 3, L + 3, s * 6.8, 22.4, 0.45))
 # vinc
@@ -166,17 +168,17 @@ ek.append(on(-4.6, -3.4, 22.0, 25.5, 2.4) + on(3.4, 4.6, 22.0, 25.5, 2.4) + on(-
 ek.append(cylx(-3.5, 3.5, 0, 0, 1.4).rotate([0, 0, 90]).translate([L + 1.1, 0, 23.8]))
 for y in np.arange(-2.6, 2.7, 1.0):
     oyuk.append(box(L + 2.15, L + 3, y, y + 0.45, 23.0, 25.6))
-ek.append(on(-8.0, -5.0, 25.6, 27.4, 0.5))
-for y in np.arange(-14.0, 15.0, 4.0):
-    ek.append(cylx(L - 0.1, L + 0.45, y, 27.55, 0.4, 24))
+ek.append(on(-8.0, -5.0, 24.6, 26.2, 0.5))
+for y in np.arange(-4.0, 5.0, 2.0):                        # far kutulari ve plaka arasindaki bos yuz
+    ek.append(cylx(L - 0.1, L + 0.45, y, 25.9, 0.4, 24))
 
 # burun ustu: kaput plakasi ve kapaklar
-ek.append(xz([[110.0, 28.5], [116.5, 27.9], [116.5, 28.7], [110.0, 29.4]], -10.0, 10.0))
+ek.append(xz([[110.6, 26.8], [116.5, 26.4], [116.5, 27.3], [110.6, 27.7]], -10.0, 10.0))
 for y in (-13.0, 13.0):
-    ek.append(cylz(113.0, y, 27.8, 29.4, 1.6, 1.4))
-ek.append(box(101.5, 105.0, -2.0, 2.0, ROOF - 0.6, ROOF + 2.0))              # on cam ustu kamera
+    ek.append(cylz(113.0, y, 26.6, 28.1, 1.6, 1.4))
+ek.append(box(104.6, CAM_UST, -2.0, 2.0, ROOF - 0.6, ROOF + 2.0))              # on cam ustu kamera
 for y in (-0.8, 0.8):
-    oyuk.append(cylx(104.4, 108, y, ROOF + 0.9, 0.55, 24))
+    oyuk.append(cylx(CAM_UST - 0.6, CAM_UST + 3, y, ROOF + 0.9, 0.55, 24))
 
 # aynalar: siyah, kollu. Sagda tek uzun ayna; solda geride buyuk dikdortgen, onde kucuk ayna
 def parca(x0, x1, s, y0, y1, z0, z1):
@@ -198,18 +200,48 @@ aynalar.append(hull(parca(108.0, 109.2, 1, 18.6, 19.6, 30.0, 30.4), parca(108.0,
 ek += aynalar
 koyu += aynalar
 
-# arka yuz: kapi, izgara, plaka, kol, hidrolik kol ve silindirler, stoplar
-kapi = rect(-8.0, 20.6, 8.0, 33.4)
+# arka yuz (+Y sol): kapi sagda, ustte ve solda hidrolik kol duzenegi (yalniz dis bicim), stoplar koselerde
+def disk(y, z, r, d):
+    """Arka yuzden cikan yuvarlak kapak, alti egimli destekli."""
+    return hull(cylx(-d, 0.1, y, z, r, 32), box(-0.1, 0.1, y - 0.6 * r, y + 0.6 * r, z - r - d, z))
+
+
+def boru(y, z0, z1, r, d=0.9):
+    """Arka yuze yaslanan dikey silindir."""
+    return hull(box(-0.1, 0.1, y - r, y + r, z0 - d, z1), cylz(-d, y, z0, z1, r, seg=32))
+
+
+kapi = rect(-14.5, 23.2, -3.0, 33.4)
 oyuk.append(c_yz(kapi - kapi.offset(-0.5, JT), -1, 0.35))
-oyuk.append(box(-1, 0.6, -2.6, 2.6, 29.2, 31.8))
-for y in np.arange(-2.6, 2.3, 1.0):
-    ek.append(box(0.1, 0.7, y + 0.5, y + 1.0, 29.0, 32.0))
-ek.append(arka(-6.0, 1.0, 23.0, 26.4, 0.45))
-ek.append(arka(-7.0, -6.3, 25.0, 28.0, 0.7))
-ek.append(hull(arka(12.0, 14.4, 21.4, 22.2, 1.4), arka(9.0, 11.4, 32.0, 32.8, 1.4)))
-for y in (6.0, 8.2):
-    ek.append(hull(box(-0.1, 0.1, y - 0.8, y + 0.8, 20.4, 28.0), cylz(-0.7, y, 22.2, 28.0, 0.8, seg=32)))
-    ek.append(hull(box(-0.1, 0.1, y - 0.45, y + 0.45, 27.0, 30.0), cylz(-0.7, y, 27.9, 30.0, 0.45, seg=24)))
+oyuk.append(box(-1, 0.5, -11.5, -6.5, 28.4, 31.4))                          # kapidaki kucuk kafesli pencere
+for y in np.arange(-11.0, -7.0, 1.0):
+    sonra.append(box(0, 0.55, y, y + 0.4, 28.2, 31.6))
+for z in (29.2, 30.2):
+    sonra.append(box(0, 0.55, -11.7, -6.3, z, z + 0.45))
+for z in (24.6, 30.8):
+    ek.append(arka(-15.2, -13.6, z, z + 1.6, 0.8))                          # mentese
+ek.append(arka(-4.7, -4.0, 26.0, 30.0, 0.7))                                 # kol
+for y in (-13.0, -10.4, -7.8, -5.2):
+    ek.append(arka(y, y + 0.6, 32.0, 32.6, 0.45))
+
+duzen = [arka(5.2, 8.6, 24.8, 34.2, 1.6),                                    # ana kol
+         hull(box(-1.6, -1.5, 6.2, 7.6, 25.0, 33.6), box(-2.0, -1.5, 6.2, 7.6, 25.4, 33.6)),
+         disk(6.9, 32.6, 1.3, 2.2),                                          # ust mafsal
+         arka(4.6, 9.2, 23.8, 26.0, 2.0),                                    # alt mafsal
+         arka(0.2, 9.0, 23.4, 24.8, 1.4),                                    # travers
+         disk(11.0, 23.6, 2.1, 1.6), disk(11.0, 23.6, 0.8, 2.1),             # soldaki tambur
+         disk(-0.7, 23.2, 1.8, 1.4),                                         # sagdaki yuvarlak kapak
+         disk(3.0, 22.0, 1.0, 1.9)]                                          # makara
+for y in (1.3, 3.6):                                                         # iki hidrolik silindir
+    duzen += [boru(y, 24.6, 31.4, 0.8), boru(y, 31.3, 34.0, 0.45), arka(y - 0.8, y + 0.8, 33.0, 34.0, 1.4)]
+    duzen += [boru(y, z, z + 0.6, 1.05) for z in (26.0, 30.6)]
+for y in (5.8, 7.9):                                                         # alttaki korukler
+    duzen.append(boru(y, 20.8, 23.6, 0.7, 1.2))
+    duzen += [boru(y, z, z + 0.45, 1.0, 1.2) for z in (21.2, 22.2)]
+goz = box(-4, -1.3, 10.9, 14.3, 27.8, 32.2)
+duzen.append(arka(10.2, 15.0, 27.0, 33.0, 1.8) - goz)                        # sol ust goz ve kapak menteseleri
+duzen += [arka(y, y + 1.2, 32.9, 33.9, 1.0) for y in (10.8, 13.2)]
+ek.append(union(duzen) ^ box(-5, 1, -HW, HW, ZU, ROOF))
 for s in (1, -1):
     ek.append(arka(*sorted((s * 15.6, s * 19.4)), 26.0, 33.4, 0.8))
     for z in (27.2, 30.0):                                                   # iki duz stop lambasi
@@ -286,19 +318,11 @@ for s in (1, -1):
         ince.append(yan(90.0, 95.0, z0, z0 + 0.6, s, 0.8))
     for x in (8.0, 93.0):                                                    # kaldirma mapalari
         ince.append(box(x, x + 2.6, s * 17.6, s * 18.6, T - 0.05, T + 1.9) - box(x + 0.7, x + 1.9, -30, 30, T + 0.6, T + 1.3))
-    # arka: stop cerceveleri, ceki halkalari, basamak
+    # arka: stop cerceveleri ve ceki halkalari
     cer = c_yz(cs([(s * 16.0, 26.8), (s * 19.0, 26.8), (s * 19.0, 32.6), (s * 16.0, 32.6)][::s]), -1.25, -0.75)
     cer -= c_yz(cs([(s * 16.4, 27.2), (s * 18.6, 27.2), (s * 18.6, 32.2), (s * 16.4, 32.2)][::s]), -3, 0)
     ince.append(cer)
-    ince.append(arka(*sorted((s * 10.0, s * 13.0)), 20.8, 23.0, 1.2) - cylz(-0.45, s * 11.5, 19, 30, 0.3, seg=24))
-    for z in np.arange(22.0, 34.0, 2.6):
-        ince.append(arka(s * 14.6 - 0.35, s * 14.6 + 0.35, float(z), float(z) + 0.6, 0.45))
-for y in (-7.0, 7.0):
-    for z in (22.0, 32.0):                                                   # arka kapi menteseleri
-        ince.append(arka(y - 1.2, y + 1.2, z, z + 1.0, 0.8))
-for y in np.arange(-9.0, 9.5, 3.0):
-    y0, y1 = float(y) - 0.35, float(y) + 0.35                              # kapi olugunun dibine degen civata
-    ince.append(hull(box(-0.01, 0.36, y0, y1, 32.75, 33.8), box(-0.45, 0.36, y0, y1, 33.2, 33.8)))
+    ince.append(arka(*sorted((s * 13.0, s * 16.0)), 20.8, 22.8, 1.2) - cylz(-0.45, s * 14.5, 19, 30, 0.3, seg=24))
 # tavan: kapak civatalari, tutamaklar, periskoplar, anten tabanlari
 for x in (20.0, 36.0):
     for y in (-8.0, 8.0):
@@ -397,29 +421,59 @@ for j in J:
 
 
 # ------------------------------------------------------------ boya (yalniz renk; baski geometrisini degistirmez)
-def serit(x0, en, faz, egim):
-    z = np.linspace(8, 62, 40)
-    orta = x0 + 2.2 * np.sin(z / 3.6 + faz) + egim * (z - 27)
-    yari = en / 2 * (0.75 + 0.45 * np.sin(z / 5.3 + 2 * faz))
-    nok = [[float(a), float(b)] for a, b in zip(orta - yari, z)] + [[float(a), float(b)] for a, b in zip((orta + yari)[::-1], z[::-1])]
-    return xz(nok, -40, 40)
+def leke(bas, son, en, rng):
+    """bas'tan son'a kivrilan, kalinligi degisen, dallanan leke (2B)."""
+    bas, son = np.array(bas, float), np.array(son, float)
+    yon = (son - bas) / np.linalg.norm(son - bas)
+    dik = np.array([-yon[1], yon[0]])
+    n = 9
+    nok = [bas + (son - bas) * i / (n - 1) + dik * rng.uniform(-1.8, 1.8) for i in range(n)]
+    yari = [en / 2 * rng.uniform(0.35, 1.25) for _ in range(n)]
+
+    def parca(p, r, q, t):
+        return CrossSection.batch_hull([daire(float(p[0]), float(p[1]), r, 20), daire(float(q[0]), float(q[1]), t, 20)])
+
+    out = [parca(nok[i], yari[i], nok[i + 1], yari[i + 1]) for i in range(n - 1)]
+    for i in rng.choice(np.arange(1, n - 1), 2, replace=False):
+        a = rng.choice([-1, 1]) * rng.uniform(0.6, 1.2)
+        k = yon * np.cos(a) + dik * np.sin(a)
+        orta = nok[i] + k * rng.uniform(2.0, 3.5)
+        uc = orta + k * rng.uniform(1.0, 2.5) + dik * rng.uniform(-1.5, 1.5)
+        out += [parca(nok[i], yari[i], orta, yari[i] * 0.75), parca(orta, yari[i] * 0.75, uc, 0.7)]
+    c = CrossSection()
+    for q in out:
+        c += q
+    return c
 
 
-yesil = union(serit(*a) for a in ((15, 5.5, 0.4, 0.25), (40, 4.5, 2.1, -0.2), (68, 6.0, 1.0, 0.3), (99, 7.0, 3.0, -0.25)))
-kahve = union(serit(*a) for a in ((28, 4.0, 3.6, -0.3), (54, 5.0, 5.0, 0.2), (83, 3.5, 0.2, -0.15), (113, 4.0, 2.0, 0.2)))
+def desen(tohum, u0, u1, v0, v1, egim, en):
+    """u boyunca duzensiz aralikli lekeler; donus: (yesil, kahve)."""
+    rng = np.random.default_rng(tohum)
+    renk = [CrossSection(), CrossSection()]
+    u, i = u0 + rng.uniform(1, 4), int(rng.integers(2))
+    while u < u1:
+        e = rng.uniform(*egim) * rng.choice([1, 1, -1])
+        renk[i % 2] += leke((u - e / 2, v0 + rng.uniform(-2, 5)), (u + e / 2, v1 - rng.uniform(-2, 4)), rng.uniform(*en), rng)
+        u += rng.uniform(7.5, 13.0)
+        i += 1
+    return renk
 
 
-def tavan_serit(x0, en, faz):
-    y = np.linspace(-23, 23, 40)
-    orta = x0 + 3.0 * np.sin(y / 4.5 + faz) + 0.25 * y
-    nok = [[float(a), float(b)] for a, b in zip(orta - en / 2, y)] + [[float(a), float(b)] for a, b in zip((orta + en / 2)[::-1], y[::-1])]
-    return xy(nok, ROOF - 0.05, ROOF + 3.5)
-
-
-tavan = box(-5, 103, -HW + 0.05, HW - 0.05, ROOF - 0.05, ROOF + 3.5)
-yesil = (yesil - tavan) + union(tavan_serit(*a) for a in ((18, 6.0, 0.5), (50, 5.0, 2.4), (90, 6.0, 4.0)))
-kahve = (kahve - tavan) + union(tavan_serit(*a) for a in ((34, 4.5, 1.6), (72, 4.0, 3.3)))
-kahve -= yesil
+# her yuz kendi deseniyle: yanlar xz, on ve arka yz, tavan xy
+tavan_alt = ROOF - 0.05
+# alt teknenin egik burun ve kic yuzleri (z < ZU) on/arka desenini alir
+yan_bolge = box(1.5, 108, -40, 40, ZU, tavan_alt) + box(7, 93, -40, 40, 0, ZU)
+on_bolge = box(108, 130, -30, 30, 0, ROOF + 4) + box(93, 130, -30, 30, 0, ZU)
+arka_bolge = box(-5, 1.5, -30, 30, 0, ROOF + 4) + box(-5, 7, -30, 30, 0, ZU)
+yuzler = [(desen(3, 0, 108, 6, ROOF + 1, (5, 13), (2.8, 6.0)), lambda c: (c_xz(c, 0, 40) ^ yan_bolge)),
+          (desen(11, 0, 108, 6, ROOF + 1, (5, 13), (2.8, 6.0)), lambda c: (c_xz(c, -40, 0) ^ yan_bolge)),
+          (desen(5, -20, 20, 7, ROOF, (6, 12), (3.0, 6.0)), lambda c: c_yz(c, -5, 130) ^ on_bolge),
+          (desen(8, -20, 20, 7, ROOF, (6, 12), (3.0, 6.0)), lambda c: c_yz(c, -5, 130) ^ arka_bolge),
+          (desen(21, 4, 106, -21, 21, (6, 14), (3.0, 6.5)), lambda c: c.extrude(4.0).translate([0, 0, tavan_alt]) ^ box(1.5, 108, -30, 30, 0, 50))]
+yesil = union(yap(r[0]) for r, yap in yuzler)
+kol = box(-4, -0.05, -2.6, 15.2, ZU, ROOF - 0.05)                          # hidrolik duzenek tek renk
+yesil -= kol
+kahve = union(yap(r[1]) for r, yap in yuzler) - yesil - kol
 
 
 def boya(m, ozel=()):
