@@ -41,7 +41,7 @@ Stand 140 x 70 mm. Teker çapı (18,4 mm), dingil yerleri, cam, kule ve tavan ye
 ## Baskı
 
 0,4 mm uç, 0,12–0,16 mm katman, 3 duvar, %15 dolgu, destek yok. İnce ayrıntılar için dış duvarı yavaş (20–30 mm/s) basın.
-En ince ayrıntı 0,4 mm (stand üstündeki küçük OTS çizgisi); araç üstünde yaklaşık 0,4–0,6 mm'lik cam kafesi, korkuluk ve dikmeler vardır.
+Ayrıntıların çoğu 0,4 mm ve üstüdür (cam kafesi, korkuluk ve dikmeler yaklaşık 0,4–0,6 mm). Bazı kenar ve uçlar daha incedir, yer yer basılmayabilir.
 Teker takımlarında tekerler arasındaki şase yaklaşık 10 mm'lik köprüyle basılır.
 Sensör direğinin tabla yüzü küçüktür (15 mm²); kenarlık (brim) ekleyin.
 `renksiz_STL` tek renk baskı içindir. Kamuflaj yalnız renkli dosyalarda (`renkli_OBJ`, `renkli_GLB`) vardır, baskıda elle boyanır.

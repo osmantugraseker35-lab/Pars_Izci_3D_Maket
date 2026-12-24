@@ -79,7 +79,8 @@ burun -= (burun - burun.translate([-0.35, 0, 0])) ^ box(90, 112, -20, 20, 11.0, 
 alt += burun
 for s in (1, -1):                                                  # yan basamak ve tutamak
     basamak = hull(box(96.0, 108.0, s * 16.9, s * 17.0, 13.0, 18.6), box(97.0, 108.0, s * 16.9, s * 18.8, 15.5, 18.6))
-    basamak -= box(99.0, 106.0, s * 18.1, s * 20, 16.5, 17.4)
+    basamak ^= xz([[95.0, 6.0], [108.5, 19.5], [95.0, 19.5]], -20, 20)   # on uc burun egiminde (45 derece)
+    basamak -= box(99.0, 105.0, s * 18.1, s * 20, 16.5, 17.4)
     alt += basamak
 for x in (20.0, 47.0, 72.0):                                       # alt tekne sac hatlari
     for s in (1, -1):
