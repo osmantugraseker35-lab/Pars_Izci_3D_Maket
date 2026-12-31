@@ -1,3 +1,122 @@
+[English](#english) · [Türkçe](#turkce)
+
+![3/4 görünüm](render_34.png)
+
+![montaj kesitleri](render_montaj.png)
+
+![parçalar](render_parcalar.png)
+
+| ![ön yakın plan](render_detay_on.png) | ![tavan yakın plan](render_detay_ust.png) |
+|---|---|
+
+<a id="english"></a>
+
+# PARS İZCİ 8x8 CBRN – 1:72 3D-printable model
+
+> **Before printing** · [Current per-part settings and 3MF files](BASKI.md). If the orientation, support or brim advice below differs, use the current table.
+
+> **Warning:** This is an unofficial hobby model. It is not connected with FNSS, MSB, the Turkish Armed Forces or any other organisation.
+> Dimensions and details were taken from public pages and photos; do not use it as a technical reference.
+
+A printable model of the FNSS **PARS İZCİ 8x8 CBRN reconnaissance vehicle**.
+
+## Source for it being in service
+
+The vehicles entered the Land Forces inventory for the first time: [FNSS news, 5 February 2026](https://www.fnss.com.tr/tr/medya/haberler/pars-izci-88-kbrn-kesif-araclari-ilk-defa-kara-kuvvetleri-komutanligi-envanterine-girdi).
+
+## Size (1:72)
+
+The [FNSS brochure](https://www.fnss.com.tr/uploads/docs/IDEF%2023%20KATALOGLAR/1689149326_pars-izci-8x8-brosur-2023-tr.pdf) gives upper limits only: length under 9 m, width under 3 m, hull height under 2.5 m.
+The model was taken as below to stay within these limits; these are not exact dimensions.
+
+| | Assumed | Model |
+|---|---|---|
+| Length (hull) | 8.5 m | 118 mm (120.5 with winch; 122.7 in total including the rear rig) |
+| Width (hull) | 2.95 m | 41 mm (47.4 with mirrors) |
+| Hull height | 2.48 m | 34.5 mm |
+| Highest point | | sensor 56.5 mm, antenna 66.5 mm |
+
+Stand 140 x 70 mm. Wheel diameter (18.4 mm), axle positions, window, turret and roof layout were scaled from photos.
+
+## Parts
+
+| STL | Part | Print orientation | Colour |
+|---|---|---|---|
+| `1_alt_govde` | lower hull | underside on the bed | sand, camouflage |
+| `2_teker_sol` | four left wheels and middle box | outer face on the bed, pins up | tyre black, rim sand |
+| `3_teker_sag` | four right wheels | same | same |
+| `4_ust_govde` | upper hull | underside on the bed | sand, green and dark brown patches |
+| `5_kule` | weapon station (exterior) | base on the bed | khaki green |
+| `6_sensor` | sensor mast | upright, pin on the bed | mast sand, head light beige |
+| `7_anten_2adet` | antenna, **print 2** | flat face on the bed, lying down | black |
+| `8_stand` | stand | underside on the bed | anthracite, lettering white |
+
+## Printing
+
+0.4 mm nozzle, 0.12–0.16 mm layers, 3 walls, 15% infill, no supports. For fine details print the outer wall slowly (20–30 mm/s).
+Most details are 0.4 mm and up (window mesh, railings and posts about 0.4–0.6 mm). Some edges and tips are thinner and may not print in places.
+On the wheel sets the chassis between the wheels prints as a bridge of about 10 mm.
+The sensor mast has a small bed face (15 mm²); add a brim.
+`renksiz_STL` is for single-colour printing. The camouflage exists only in the colour files (`renkli_OBJ`, `renkli_GLB`); on the print it is painted by hand.
+
+## Joints
+
+Clearance is 0.13 mm on each side, mouths are chamfered.
+
+| Joint | Pin | Insertion | Thinnest wall |
+|---|---|---|---|
+| Left and right wheels – lower hull | D at the back, rectangle at the front | 4.5 mm | 1.4 mm |
+| Upper hull – lower hull | D at the back, rectangle at the front | 4.5 mm | 5 mm and up |
+| Turret – upper hull | D | 4.5 mm | 1.5 mm |
+| Sensor – upper hull | square with clipped corner | 4.5 mm | 4.5 mm |
+| Antennas – upper hull | square with clipped corner | 4 mm | 2.8 mm |
+
+## Assembly order
+
+Glue: wheel sets, upper hull, turret, sensor mast and antenna pins. The turret sits on a D pin so it does not rotate, and may fall off if not glued. The stand is not glued; the vehicle just sits in the sockets.
+
+1. Fit the wheel sets to the lower hull from the side. The D pin goes at the back.
+2. Seat the upper hull on the pins of the lower hull.
+3. Fit the turret at the front and the sensor mast at the rear left.
+4. Fit the two antennas: one front left, one rear right.
+5. Seat the model on the stand. Because the axle spacing is uneven, the wheels sit in the sockets one way only.
+
+## Exterior details
+
+- Front: near-vertical window meshes reaching to the roof, black headlight blocks wrapping the corners, winch drum, towing eyes, hood hatches.
+- Sides: plate seams and bolt rows, door hinges and handles, steps, mirrors with black arms.
+- Roof: hatches, hinges and handles, railings, smoke launchers, lifting eyes, antenna bases.
+- Weapon station and sensor mast: muzzle, ammunition box ribs, lenses and hood, base bolts.
+- Rear: on the right a door with a small caged window; in the middle and left a hydraulic arm, two cylinders, joints, round hatches and bellows; an eye at top left, tail lights at the corners, towing eyes below.
+- Wheels: tread blocks, sipes and centre groove, sidewall rings, rim bolts, arm lines on the middle chassis.
+
+## Uncertainties
+
+Only the outer shape of the rear rig was taken, simplified, from FNSS images; part sizes and positions are approximate. The parts on the rear face of the lower hull were not modelled.
+The underside was left plain. The roof layout was estimated from angled photos. Camouflage patch positions do not match the real pattern exactly.
+Deliberately left out: company logo, winch rope and cables, the underside of axles and shafts, tyre sidewall lettering.
+
+## Files and regenerating
+
+`pars_izci.py` (manifold3d, numpy, fontTools; Arial Bold from Windows for lettering) produces the STLs; `pars_izci_blender.py` produces the colour models, the `pars_izci.blend` file and the renders. `ortak.py` holds the joint, lettering, stand and export helpers.
+
+```
+python pars_izci.py
+blender --background --factory-startup --python pars_izci_blender.py -- .
+```
+
+## Photo sources
+
+Used for reference only, not in the repository: [images from the FNSS inventory entry news](https://www.fnss.com.tr/tr/medya/haberler/pars-izci-88-kbrn-kesif-araclari-ilk-defa-kara-kuvvetleri-komutanligi-envanterine-girdi) and FNSS PARS İZCİ 8x8 press images.
+
+## License
+
+Code is MIT (`LICENSE`), models and images are CC BY 4.0 (`LICENSE-MODELS`).
+
+---
+
+<a id="turkce"></a>
+
 # PARS İZCİ 8x8 KBRN – 1:72 3D baskı maketi
 
 > **Baskı öncesi** · [Güncel parça ayarları ve 3MF dosyaları](BASKI.md). Aşağıdaki yön, destek veya kenarlık önerileri farklıysa güncel tabloyu kullanın.
@@ -6,8 +125,6 @@
 > Ölçüler ve ayrıntılar kamuya açık sayfa ve fotoğraflardan çıkarılmıştır; teknik referans olarak kullanılmamalıdır.
 
 FNSS **PARS İZCİ 8x8 KBRN keşif aracı**nın basılabilir maketi.
-
-![3/4 görünüm](render_34.png)
 
 ## Hizmette olduğunun kaynağı
 
@@ -60,8 +177,6 @@ Her yanda boşluk 0,13 mm, ağızlar pahlı.
 | Sensör – üst gövde | kırık köşeli kare | 4,5 mm | 4,5 mm |
 | Antenler – üst gövde | kırık köşeli kare | 4 mm | 2,8 mm |
 
-![montaj kesitleri](render_montaj.png)
-
 ## Montaj sırası
 
 Yapıştırılacaklar: teker takımları, üst gövde, kule, sensör direği ve anten pimleri. Kule D pimle oturduğu için dönmez, yapıştırılmazsa düşebilir. Stand yapıştırılmaz, araç yuvalara yalnız oturur.
@@ -72,8 +187,6 @@ Yapıştırılacaklar: teker takımları, üst gövde, kule, sensör direği ve 
 4. İki anteni takın: biri ön sola, biri arka sağa.
 5. Maketi standa oturtun. Dingil aralıkları eşit olmadığı için tekerler yuvalara yalnız tek yönde oturur.
 
-![parçalar](render_parcalar.png)
-
 ## Dış ayrıntılar
 
 - Ön: dike yakın, tavana kadar uzanan cam kafesleri, köşeyi dönen siyah far blokları, vinç tamburu, çeki mapaları, kaput kapakları.
@@ -82,9 +195,6 @@ Yapıştırılacaklar: teker takımları, üst gövde, kule, sensör direği ve 
 - Silah istasyonu ve sensör direği: namlu ağzı, mühimmat kutusu kaburgaları, mercekler ve siperlik, taban cıvataları.
 - Arka: sağda küçük kafesli pencereli kapı; ortada ve solda hidrolik kol, iki silindir, mafsallar, yuvarlak kapaklar ve körükler; sol üstte göz, köşelerde stoplar, altta çeki mapaları.
 - Tekerler: sırt blokları, lameller ve orta oluk, yanak halkaları, jant cıvataları, ara şasedeki kol hatları.
-
-| ![ön yakın plan](render_detay_on.png) | ![tavan yakın plan](render_detay_ust.png) |
-|---|---|
 
 ## Emin olunmayanlar
 
