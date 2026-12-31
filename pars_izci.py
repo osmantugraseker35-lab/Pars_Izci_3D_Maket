@@ -55,6 +55,9 @@ sandik -= box(43.0, 51.0, WOUT - 0.4, WOUT + 1, 14.5, 15.0) + box(46.8, 47.3, WO
 for a, b in zip(AKS[:-1], AKS[1:]):                                       # suspansiyon kolu hatlari
     for u0, u1 in ((a + 2.0, b - 2.0), (b - 2.0, a + 2.0)):
         ray -= c_xz(stroke([(u0, 7.2), (u1, 11.4)], 0.55), WIN + 1.9, WIN + 3)
+# genis bosluktaki ray koprusu 10 mm altinda kalsin: teker yaninda 45 derece pah
+pahlar = union(Manifold.cylinder(1.3, WR + 1.3, WR, 96).rotate([-90, 0, 0]).translate([x, WIN + 2.2, WR]) for x in AKS[1:3])
+ray += pahlar ^ box(AKS[1], AKS[2], WIN + 2.2, WIN + 3.5, 6.0, 13.5)
 tek_lastik, tek_jant = union(lastikler), union(jantlar)
 tek_koyu = ray - tek_lastik - tek_jant
 tek_sandik = sandik - tek_lastik - tek_jant - ray
